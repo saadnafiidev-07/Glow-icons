@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Bootstrap Icon - Glow Hover Effect
+   --------------------------------------------------------------------------
+   Brand colors are defined once in :root, so re-theming the icon only
+   requires changing the two variables below.
+   ========================================================================== */
+
+:root {
+    --glow:  #7952B3;   /* Brand color used for the glow and halo */
+    --color: #9461e0;   /* Icon color shown while hovering */
+}
+
+/* ---------- Reset ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* ---------- Page layout: center the icon in the viewport ---------- */
+body {
+    display: flex;
+    height: 100vh;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    background: #262626;
+}
+
+ul {
+    display: flex;
+}
+
+/* ---------- Icon button (idle state) ---------- */
+ul li {
+    position: relative;
+    display: block;
+    color: #666;                 /* Muted icon color until hovered */
+    font-size: 30px;             /* Icon size */
+    height: 60px;
+    width: 60px;
+    background: #171515;
+    line-height: 60px;           /* Vertically centers the glyph */
+    border-radius: 50%;
+    margin: 0 15px;
+    cursor: pointer;
+    transition: 0.5s;
+}
+
+/* ---------- Halo layer ----------
+   Sits behind the button (z-index: -1) and stays hidden under it
+   until the hover state enlarges and blurs it into a glow.
+   -------------------------------------------------------------------- */
+ul li:before {
+    position: absolute;
+    content: '';
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    border-radius: 50%;
+    z-index: -1;
+    transform: scale(0.9);
+    transition: 0.5s;
+    background: var(--glow);
+}
+
+/* ---------- Hover state: halo ---------- */
+ul li:hover:before {
+    filter: blur(3px);
+    transform: scale(1.2);
+    box-shadow: 0 0 15px var(--glow);
+}
+
+/* ---------- Hover state: button and icon ---------- */
+ul li:hover {
+    color: var(--color);
+    box-shadow: 0 0 15px var(--glow);
+    text-shadow: 0 0 15px var(--glow);
+}

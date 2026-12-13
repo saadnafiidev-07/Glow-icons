@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<!--
+    Glow Icons Collection - Gallery
+    -------------------------------------------------
+    Overview page listing every icon in the collection.
+    Features
+    - Hover a tile to light the icon in its brand color.
+    - Click a tile to open the standalone page of that icon.
+    - The corner button downloads that icon's folder as a ZIP
+      (ready-made archives live in downloads/).
+    - Download all gets the whole collection in a single ZIP.
+    - The search field and the category tabs filter the list.
+    Notes
+    - Styling lives in style.css; fonts are self-hosted in fonts/ (SIL OFL).
+    - Each tile passes its brand colors to the stylesheet through the
+      --glow and --color custom properties (inline style attribute).
+    - Brand icons come from Font Awesome and Devicon (loaded from a CDN).
+    - The only script is the gallery logic at the bottom of this file.
+-->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow Icons Collection</title>
+    <!-- Gallery styles -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Icon fonts: Font Awesome (brands) and Devicon (languages and tools) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css"
+        crossorigin="anonymous">
+</head>
+
+<body>
+    <!-- ========== Top bar: brand, search and bulk download ========== -->
+    <header class="topbar">
+        <div class="topbar-in">
+            <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="g">
+                            <stop offset=".45" stop-color="#ffb347" stop-opacity=".9" />
+                            <stop offset="1" stop-color="#ffb347" stop-opacity="0" />
+                        </radialGradient>
+                    </defs>
+                    <circle cx="16" cy="16" r="15" fill="url(#g)" />
+                    <circle cx="16" cy="16" r="8" fill="#17181d" stroke="#ffb347" stroke-width="1.5" />
+                    <circle cx="16" cy="16" r="2.6" fill="#ffb347" />
+                </svg><span>Glow Icons</span></a>
+            <input id="search" type="search" placeholder="Search an icon (python, c#, github)" autocomplete="off"
+                aria-label="Search icons">
+            <a class="dl-all" href="downloads/all-icons.zip" download>Download all 50 (ZIP)</a>
+        </div>
+    </header>
+    <!-- ========== Hero: headline and a row of lamps that light up in turn ========== -->
+    <section class="hero" id="top">
+        <div>
+            <h1>Icons that <em>light up</em> on hover.</h1>
+            <p>50 brand icons in plain HTML and CSS. Hover one to see its glow in the color of the original logo, then
+                open its page or download the folder.</p>
+        </div>
+        <div class="lamps" id="lamps" aria-hidden="true"><span class="lamp" style="--glow:#ffffff;--color:#ffffff"><i
+                    class="fab fa-github"></i></span><span class="lamp" style="--glow:#3776AB;--color:#FFD43B"><i
+                    class="fab fa-python"></i></span><span class="lamp" style="--glow:#F7DF1E;--color:#F7DF1E"><i
+                    class="fab fa-js"></i></span><span class="lamp" style="--glow:#E1306C;--color:#e23670"><i
+                    class="fab fa-instagram"></i></span><span class="lamp" style="--glow:#61DAFB;--color:#61DAFB"><i
+                    class="fab fa-react"></i></span><span class="lamp" style="--glow:#1DB954;--color:#1ed760"><i
+                    class="fab fa-spotify"></i></span><span class="lamp" style="--glow:#2496ED;--color:#2496ED"><i
+                    class="fab fa-docker"></i></span><span class="lamp" style="--glow:#fe2c55;--color:#25F4EE"><i
+                    class="fab fa-tiktok"></i></span></div>
+    </section>
+    <!-- ========== Category tabs: data-cat is the category index, "all" shows everything ========== -->
+    <nav class="tabs" aria-label="Categories">
+        <div class="tabs-in"><button class="tab active" type="button" data-cat="all">All<b>50</b></button><button
+                class="tab" type="button" data-cat="0">Social Media &amp; Platforms<b>20</b></button><button class="tab"
+                type="button" data-cat="1">Programming Languages<b>12</b></button><button class="tab" type="button"
+                data-cat="2">Web &amp; Frameworks<b>10</b></button><button class="tab" type="button" data-cat="3">Tools
+                &amp; Databases<b>8</b></button></div>
+    </nav>
+    <!-- ========== Icon list, grouped by category ========== -->
+    <main>
+        <section class="group" data-cat="0">
+            <div class="group-head">
+                <h2>Social Media &amp; Platforms</h2><span class="count">20 icons</span>
+            </div>
+            <div class="grid">
+                <div class="tile" data-name="github github" style="--glow:#ffffff;--color:#ffffff">
+                    <a class="tile-link" href="icons/GitHub/index.html">
+                        <span class="idx">01</span>
+                        <span class="lamp" style="--glow:#ffffff;--color:#ffffff"><i class="fab fa-github"></i></span>
+                        <span class="label">GitHub</span>
+                    </a>
+                    <a class="dl" href="downloads/GitHub.zip" download title="Download GitHub folder (ZIP)"
+                        aria-label="Download GitHub folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="linkedin linkedin" style="--glow:#0A66C2;--color:#1a7fd9">
+                    <a class="tile-link" href="icons/LinkedIn/index.html">
+                        <span class="idx">02</span>
+                        <span class="lamp" style="--glow:#0A66C2;--color:#1a7fd9"><i
+                                class="fab fa-linkedin-in"></i></span>
+                        <span class="label">LinkedIn</span>
+                    </a>
+                    <a class="dl" href="downloads/LinkedIn.zip" download title="Download LinkedIn folder (ZIP)"
+                        aria-label="Download LinkedIn folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="facebook facebook" style="--glow:#1877F2;--color:#2d88ff">
+                    <a class="tile-link" href="icons/Facebook/index.html">
+                        <span class="idx">03</span>
+                        <span class="lamp" style="--glow:#1877F2;--color:#2d88ff"><i
+                                class="fab fa-facebook-f"></i></span>
+                        <span class="label">Facebook</span>
+                    </a>
+                    <a class="dl" href="downloads/Facebook.zip" download title="Download Facebook folder (ZIP)"
+                        aria-label="Download Facebook folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="instagram instagram" style="--glow:#E1306C;--color:#e23670">
+                    <a class="tile-link" href="icons/Instagram/index.html">
+                        <span class="idx">04</span>
+                        <span class="lamp" style="--glow:#E1306C;--color:#e23670"><i
+                                class="fab fa-instagram"></i></span>
+                        <span class="label">Instagram</span>
+                    </a>
+                    <a class="dl" href="downloads/Instagram.zip" download title="Download Instagram folder (ZIP)"
+                        aria-label="Download Instagram folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="discord discord" style="--glow:#5865F2;--color:#6b77f5">
+                    <a class="tile-link" href="icons/Discord/index.html">
+                        <span class="idx">05</span>
+                        <span class="lamp" style="--glow:#5865F2;--color:#6b77f5"><i class="fab fa-discord"></i></span>
+                        <span class="label">Discord</span>
+                    </a>
+                    <a class="dl" href="downloads/Discord.zip" download title="Download Discord folder (ZIP)"
+                        aria-label="Download Discord folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="x / twitter x-twitter" style="--glow:#ffffff;--color:#ffffff">
+                    <a class="tile-link" href="icons/X-Twitter/index.html">
+                        <span class="idx">06</span>
+                        <span class="lamp" style="--glow:#ffffff;--color:#ffffff"><i
+                                class="fab fa-x-twitter"></i></span>
+                        <span class="label">X / Twitter</span>
+                    </a>
+                    <a class="dl" href="downloads/X-Twitter.zip" download title="Download X / Twitter folder (ZIP)"
+                        aria-label="Download X / Twitter folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="tiktok tiktok" style="--glow:#fe2c55;--color:#25F4EE">
+                    <a class="tile-link" href="icons/TikTok/index.html">
+                        <span class="idx">07</span>
+                        <span class="lamp" style="--glow:#fe2c55;--color:#25F4EE"><i class="fab fa-tiktok"></i></span>
+                        <span class="label">TikTok</span>
+                    </a>
+                    <a class="dl" href="downloads/TikTok.zip" download title="Download TikTok folder (ZIP)"
+                        aria-label="Download TikTok folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="youtube youtube" style="--glow:#ff0000;--color:#ff1a1a">
+                    <a class="tile-link" href="icons/YouTube/index.html">
+                        <span class="idx">08</span>
+                        <span class="lamp" style="--glow:#ff0000;--color:#ff1a1a"><i class="fab fa-youtube"></i></span>
+                        <span class="label">YouTube</span>
+                    </a>
+                    <a class="dl" href="downloads/YouTube.zip" download title="Download YouTube folder (ZIP)"
+                        aria-label="Download YouTube folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="pinterest pinterest" style="--glow:#BD081C;--color:#E60023">
+                    <a class="tile-link" href="icons/Pinterest/index.html">
+                        <span class="idx">09</span>
+                        <span class="lamp" style="--glow:#BD081C;--color:#E60023"><i
+                                class="fab fa-pinterest-p"></i></span>
+                        <span class="label">Pinterest</span>
+                    </a>
+                    <a class="dl" href="downloads/Pinterest.zip" download title="Download Pinterest folder (ZIP)"
+                        aria-label="Download Pinterest folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="reddit reddit" style="--glow:#FF4500;--color:#ff5a1f">
+                    <a class="tile-link" href="icons/Reddit/index.html">
+                        <span class="idx">10</span>
+                        <span class="lamp" style="--glow:#FF4500;--color:#ff5a1f"><i
+                                class="fab fa-reddit-alien"></i></span>
+                        <span class="label">Reddit</span>
+                    </a>
+                    <a class="dl" href="downloads/Reddit.zip" download title="Download Reddit folder (ZIP)"
+                        aria-label="Download Reddit folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="telegram telegram" style="--glow:#26A5E4;--color:#2fb0ee">
+                    <a class="tile-link" href="icons/Telegram/index.html">
+                        <span class="idx">11</span>
+                        <span class="lamp" style="--glow:#26A5E4;--color:#2fb0ee"><i class="fab fa-telegram"></i></span>
+                        <span class="label">Telegram</span>
+                    </a>
+                    <a class="dl" href="downloads/Telegram.zip" download title="Download Telegram folder (ZIP)"
+                        aria-label="Download Telegram folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="whatsapp whatsapp" style="--glow:#25D366;--color:#2fe07a">
+                    <a class="tile-link" href="icons/WhatsApp/index.html">
+                        <span class="idx">12</span>
+                        <span class="lamp" style="--glow:#25D366;--color:#2fe07a"><i class="fab fa-whatsapp"></i></span>
+                        <span class="label">WhatsApp</span>
+                    </a>
+                    <a class="dl" href="downloads/WhatsApp.zip" download title="Download WhatsApp folder (ZIP)"
+                        aria-label="Download WhatsApp folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="snapchat snapchat" style="--glow:#FFEA00;--color:#FFFC00">
+                    <a class="tile-link" href="icons/Snapchat/index.html">
+                        <span class="idx">13</span>
+                        <span class="lamp" style="--glow:#FFEA00;--color:#FFFC00"><i
+                                class="fab fa-snapchat-ghost"></i></span>
+                        <span class="label">Snapchat</span>
+                    </a>
+                    <a class="dl" href="downloads/Snapchat.zip" download title="Download Snapchat folder (ZIP)"
+                        aria-label="Download Snapchat folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="twitch twitch" style="--glow:#9146FF;--color:#a970ff">
+                    <a class="tile-link" href="icons/Twitch/index.html">
+                        <span class="idx">14</span>
+                        <span class="lamp" style="--glow:#9146FF;--color:#a970ff"><i class="fab fa-twitch"></i></span>
+                        <span class="label">Twitch</span>
+                    </a>
+                    <a class="dl" href="downloads/Twitch.zip" download title="Download Twitch folder (ZIP)"
+                        aria-label="Download Twitch folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="spotify spotify" style="--glow:#1DB954;--color:#1ed760">
+                    <a class="tile-link" href="icons/Spotify/index.html">
+                        <span class="idx">15</span>
+                        <span class="lamp" style="--glow:#1DB954;--color:#1ed760"><i class="fab fa-spotify"></i></span>
+                        <span class="label">Spotify</span>
+                    </a>
+                    <a class="dl" href="downloads/Spotify.zip" download title="Download Spotify folder (ZIP)"
+                        aria-label="Download Spotify folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="slack slack" style="--glow:#E01E5A;--color:#36C5F0">
+                    <a class="tile-link" href="icons/Slack/index.html">
+                        <span class="idx">16</span>
+                        <span class="lamp" style="--glow:#E01E5A;--color:#36C5F0"><i class="fab fa-slack"></i></span>
+                        <span class="label">Slack</span>
+                    </a>
+                    <a class="dl" href="downloads/Slack.zip" download title="Download Slack folder (ZIP)"
+                        aria-label="Download Slack folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="medium medium" style="--glow:#ffffff;--color:#ffffff">
+                    <a class="tile-link" href="icons/Medium/index.html">
+                        <span class="idx">17</span>
+                        <span class="lamp" style="--glow:#ffffff;--color:#ffffff"><i class="fab fa-medium"></i></span>
+                        <span class="label">Medium</span>
+                    </a>
+                    <a class="dl" href="downloads/Medium.zip" download title="Download Medium folder (ZIP)"
+                        aria-label="Download Medium folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="dribbble dribbble" style="--glow:#EA4C89;--color:#EA4C89">
+                    <a class="tile-link" href="icons/Dribbble/index.html">
+                        <span class="idx">18</span>
+                        <span class="lamp" style="--glow:#EA4C89;--color:#EA4C89"><i class="fab fa-dribbble"></i></span>
+                        <span class="label">Dribbble</span>
+                    </a>
+                    <a class="dl" href="downloads/Dribbble.zip" download title="Download Dribbble folder (ZIP)"
+                        aria-label="Download Dribbble folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="behance behance" style="--glow:#1769FF;--color:#2a7bff">
+                    <a class="tile-link" href="icons/Behance/index.html">
+                        <span class="idx">19</span>
+                        <span class="lamp" style="--glow:#1769FF;--color:#2a7bff"><i class="fab fa-behance"></i></span>
+                        <span class="label">Behance</span>
+                    </a>
+                    <a class="dl" href="downloads/Behance.zip" download title="Download Behance folder (ZIP)"
+                        aria-label="Download Behance folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="stack overflow stackoverflow" style="--glow:#F48024;--color:#F48024">
+                    <a class="tile-link" href="icons/StackOverflow/index.html">
+                        <span class="idx">20</span>
+                        <span class="lamp" style="--glow:#F48024;--color:#F48024"><i
+                                class="fab fa-stack-overflow"></i></span>
+                        <span class="label">Stack Overflow</span>
+                    </a>
+                    <a class="dl" href="downloads/StackOverflow.zip" download
+                        title="Download Stack Overflow folder (ZIP)"
+                        aria-label="Download Stack Overflow folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+            </div>
+        </section>
+        <section class="group" data-cat="1">
+            <div class="group-head">
+                <h2>Programming Languages</h2><span class="count">12 icons</span>
+            </div>
+            <div class="grid">
+                <div class="tile" data-name="python python" style="--glow:#3776AB;--color:#FFD43B">
+                    <a class="tile-link" href="icons/Python/index.html">
+                        <span class="idx">21</span>
+                        <span class="lamp" style="--glow:#3776AB;--color:#FFD43B"><i class="fab fa-python"></i></span>
+                        <span class="label">Python</span>
+                    </a>
+                    <a class="dl" href="downloads/Python.zip" download title="Download Python folder (ZIP)"
+                        aria-label="Download Python folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="javascript javascript" style="--glow:#F7DF1E;--color:#F7DF1E">
+                    <a class="tile-link" href="icons/JavaScript/index.html">
+                        <span class="idx">22</span>
+                        <span class="lamp" style="--glow:#F7DF1E;--color:#F7DF1E"><i class="fab fa-js"></i></span>
+                        <span class="label">JavaScript</span>
+                    </a>
+                    <a class="dl" href="downloads/JavaScript.zip" download title="Download JavaScript folder (ZIP)"
+                        aria-label="Download JavaScript folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="typescript typescript" style="--glow:#3178C6;--color:#3a8de0">
+                    <a class="tile-link" href="icons/TypeScript/index.html">
+                        <span class="idx">23</span>
+                        <span class="lamp" style="--glow:#3178C6;--color:#3a8de0"><i
+                                class="devicon-typescript-plain"></i></span>
+                        <span class="label">TypeScript</span>
+                    </a>
+                    <a class="dl" href="downloads/TypeScript.zip" download title="Download TypeScript folder (ZIP)"
+                        aria-label="Download TypeScript folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="c c" style="--glow:#00599C;--color:#A8B9CC">
+                    <a class="tile-link" href="icons/C/index.html">
+                        <span class="idx">24</span>
+                        <span class="lamp" style="--glow:#00599C;--color:#A8B9CC"><i class="devicon-c-plain"></i></span>
+                        <span class="label">C</span>
+                    </a>
+                    <a class="dl" href="downloads/C.zip" download title="Download C folder (ZIP)"
+                        aria-label="Download C folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="c++ cplusplus" style="--glow:#00599C;--color:#3a8ee0">
+                    <a class="tile-link" href="icons/CPlusPlus/index.html">
+                        <span class="idx">25</span>
+                        <span class="lamp" style="--glow:#00599C;--color:#3a8ee0"><i
+                                class="devicon-cplusplus-plain"></i></span>
+                        <span class="label">C++</span>
+                    </a>
+                    <a class="dl" href="downloads/CPlusPlus.zip" download title="Download C++ folder (ZIP)"
+                        aria-label="Download C++ folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="c# csharp" style="--glow:#68217A;--color:#b56bb0">
+                    <a class="tile-link" href="icons/CSharp/index.html">
+                        <span class="idx">26</span>
+                        <span class="lamp" style="--glow:#68217A;--color:#b56bb0"><i
+                                class="devicon-csharp-plain"></i></span>
+                        <span class="label">C#</span>
+                    </a>
+                    <a class="dl" href="downloads/CSharp.zip" download title="Download C# folder (ZIP)"
+                        aria-label="Download C# folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="java java" style="--glow:#5382A1;--color:#ED8B00">
+                    <a class="tile-link" href="icons/Java/index.html">
+                        <span class="idx">27</span>
+                        <span class="lamp" style="--glow:#5382A1;--color:#ED8B00"><i class="fab fa-java"></i></span>
+                        <span class="label">Java</span>
+                    </a>
+                    <a class="dl" href="downloads/Java.zip" download title="Download Java folder (ZIP)"
+                        aria-label="Download Java folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="php php" style="--glow:#777BB4;--color:#8993be">
+                    <a class="tile-link" href="icons/PHP/index.html">
+                        <span class="idx">28</span>
+                        <span class="lamp" style="--glow:#777BB4;--color:#8993be"><i class="fab fa-php"></i></span>
+                        <span class="label">PHP</span>
+                    </a>
+                    <a class="dl" href="downloads/PHP.zip" download title="Download PHP folder (ZIP)"
+                        aria-label="Download PHP folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="go go" style="--glow:#00ADD8;--color:#00ADD8">
+                    <a class="tile-link" href="icons/Go/index.html">
+                        <span class="idx">29</span>
+                        <span class="lamp" style="--glow:#00ADD8;--color:#00ADD8"><i
+                                class="devicon-go-plain"></i></span>
+                        <span class="label">Go</span>
+                    </a>
+                    <a class="dl" href="downloads/Go.zip" download title="Download Go folder (ZIP)"
+                        aria-label="Download Go folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="rust rust" style="--glow:#CE422B;--color:#DEA584">
+                    <a class="tile-link" href="icons/Rust/index.html">
+                        <span class="idx">30</span>
+                        <span class="lamp" style="--glow:#CE422B;--color:#DEA584"><i
+                                class="devicon-rust-plain"></i></span>
+                        <span class="label">Rust</span>
+                    </a>
+                    <a class="dl" href="downloads/Rust.zip" download title="Download Rust folder (ZIP)"
+                        aria-label="Download Rust folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="kotlin kotlin" style="--glow:#7F52FF;--color:#A97BFF">
+                    <a class="tile-link" href="icons/Kotlin/index.html">
+                        <span class="idx">31</span>
+                        <span class="lamp" style="--glow:#7F52FF;--color:#A97BFF"><i
+                                class="devicon-kotlin-plain"></i></span>
+                        <span class="label">Kotlin</span>
+                    </a>
+                    <a class="dl" href="downloads/Kotlin.zip" download title="Download Kotlin folder (ZIP)"
+                        aria-label="Download Kotlin folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="swift swift" style="--glow:#F05138;--color:#F05138">
+                    <a class="tile-link" href="icons/Swift/index.html">
+                        <span class="idx">32</span>
+                        <span class="lamp" style="--glow:#F05138;--color:#F05138"><i
+                                class="devicon-swift-plain"></i></span>
+                        <span class="label">Swift</span>
+                    </a>
+                    <a class="dl" href="downloads/Swift.zip" download title="Download Swift folder (ZIP)"
+                        aria-label="Download Swift folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+            </div>
+        </section>
+        <section class="group" data-cat="2">
+            <div class="group-head">
+                <h2>Web &amp; Frameworks</h2><span class="count">10 icons</span>
+            </div>
+            <div class="grid">
+                <div class="tile" data-name="html5 html5" style="--glow:#E34F26;--color:#f0623a">
+                    <a class="tile-link" href="icons/HTML5/index.html">
+                        <span class="idx">33</span>
+                        <span class="lamp" style="--glow:#E34F26;--color:#f0623a"><i class="fab fa-html5"></i></span>
+                        <span class="label">HTML5</span>
+                    </a>
+                    <a class="dl" href="downloads/HTML5.zip" download title="Download HTML5 folder (ZIP)"
+                        aria-label="Download HTML5 folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="css3 css3" style="--glow:#1572B6;--color:#2d8fd5">
+                    <a class="tile-link" href="icons/CSS3/index.html">
+                        <span class="idx">34</span>
+                        <span class="lamp" style="--glow:#1572B6;--color:#2d8fd5"><i class="fab fa-css3-alt"></i></span>
+                        <span class="label">CSS3</span>
+                    </a>
+                    <a class="dl" href="downloads/CSS3.zip" download title="Download CSS3 folder (ZIP)"
+                        aria-label="Download CSS3 folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="sass sass" style="--glow:#CC6699;--color:#CC6699">
+                    <a class="tile-link" href="icons/Sass/index.html">
+                        <span class="idx">35</span>
+                        <span class="lamp" style="--glow:#CC6699;--color:#CC6699"><i class="fab fa-sass"></i></span>
+                        <span class="label">Sass</span>
+                    </a>
+                    <a class="dl" href="downloads/Sass.zip" download title="Download Sass folder (ZIP)"
+                        aria-label="Download Sass folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="react react" style="--glow:#61DAFB;--color:#61DAFB">
+                    <a class="tile-link" href="icons/React/index.html">
+                        <span class="idx">36</span>
+                        <span class="lamp" style="--glow:#61DAFB;--color:#61DAFB"><i class="fab fa-react"></i></span>
+                        <span class="label">React</span>
+                    </a>
+                    <a class="dl" href="downloads/React.zip" download title="Download React folder (ZIP)"
+                        aria-label="Download React folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="vue.js vuejs" style="--glow:#35495E;--color:#42B883">
+                    <a class="tile-link" href="icons/VueJS/index.html">
+                        <span class="idx">37</span>
+                        <span class="lamp" style="--glow:#35495E;--color:#42B883"><i class="fab fa-vuejs"></i></span>
+                        <span class="label">Vue.js</span>
+                    </a>
+                    <a class="dl" href="downloads/VueJS.zip" download title="Download Vue.js folder (ZIP)"
+                        aria-label="Download Vue.js folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="angular angular" style="--glow:#DD0031;--color:#ff1a40">
+                    <a class="tile-link" href="icons/Angular/index.html">
+                        <span class="idx">38</span>
+                        <span class="lamp" style="--glow:#DD0031;--color:#ff1a40"><i class="fab fa-angular"></i></span>
+                        <span class="label">Angular</span>
+                    </a>
+                    <a class="dl" href="downloads/Angular.zip" download title="Download Angular folder (ZIP)"
+                        aria-label="Download Angular folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="laravel laravel" style="--glow:#FF2D20;--color:#FF2D20">
+                    <a class="tile-link" href="icons/Laravel/index.html">
+                        <span class="idx">39</span>
+                        <span class="lamp" style="--glow:#FF2D20;--color:#FF2D20"><i class="fab fa-laravel"></i></span>
+                        <span class="label">Laravel</span>
+                    </a>
+                    <a class="dl" href="downloads/Laravel.zip" download title="Download Laravel folder (ZIP)"
+                        aria-label="Download Laravel folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="node.js nodejs" style="--glow:#339933;--color:#68A063">
+                    <a class="tile-link" href="icons/NodeJS/index.html">
+                        <span class="idx">40</span>
+                        <span class="lamp" style="--glow:#339933;--color:#68A063"><i class="fab fa-node-js"></i></span>
+                        <span class="label">Node.js</span>
+                    </a>
+                    <a class="dl" href="downloads/NodeJS.zip" download title="Download Node.js folder (ZIP)"
+                        aria-label="Download Node.js folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="bootstrap bootstrap" style="--glow:#7952B3;--color:#9461e0">
+                    <a class="tile-link" href="icons/Bootstrap/index.html">
+                        <span class="idx">41</span>
+                        <span class="lamp" style="--glow:#7952B3;--color:#9461e0"><i
+                                class="fab fa-bootstrap"></i></span>
+                        <span class="label">Bootstrap</span>
+                    </a>
+                    <a class="dl" href="downloads/Bootstrap.zip" download title="Download Bootstrap folder (ZIP)"
+                        aria-label="Download Bootstrap folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="wordpress wordpress" style="--glow:#21759B;--color:#2a8fc0">
+                    <a class="tile-link" href="icons/WordPress/index.html">
+                        <span class="idx">42</span>
+                        <span class="lamp" style="--glow:#21759B;--color:#2a8fc0"><i
+                                class="fab fa-wordpress"></i></span>
+                        <span class="label">WordPress</span>
+                    </a>
+                    <a class="dl" href="downloads/WordPress.zip" download title="Download WordPress folder (ZIP)"
+                        aria-label="Download WordPress folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+            </div>
+        </section>
+        <section class="group" data-cat="3">
+            <div class="group-head">
+                <h2>Tools &amp; Databases</h2><span class="count">8 icons</span>
+            </div>
+            <div class="grid">
+                <div class="tile" data-name="mysql mysql" style="--glow:#F29111;--color:#00A6C7">
+                    <a class="tile-link" href="icons/MySQL/index.html">
+                        <span class="idx">43</span>
+                        <span class="lamp" style="--glow:#F29111;--color:#00A6C7"><i
+                                class="devicon-mysql-plain"></i></span>
+                        <span class="label">MySQL</span>
+                    </a>
+                    <a class="dl" href="downloads/MySQL.zip" download title="Download MySQL folder (ZIP)"
+                        aria-label="Download MySQL folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="git git" style="--glow:#F05032;--color:#F05032">
+                    <a class="tile-link" href="icons/Git/index.html">
+                        <span class="idx">44</span>
+                        <span class="lamp" style="--glow:#F05032;--color:#F05032"><i class="fab fa-git-alt"></i></span>
+                        <span class="label">Git</span>
+                    </a>
+                    <a class="dl" href="downloads/Git.zip" download title="Download Git folder (ZIP)"
+                        aria-label="Download Git folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="gitlab gitlab" style="--glow:#E24329;--color:#FC6D26">
+                    <a class="tile-link" href="icons/GitLab/index.html">
+                        <span class="idx">45</span>
+                        <span class="lamp" style="--glow:#E24329;--color:#FC6D26"><i class="fab fa-gitlab"></i></span>
+                        <span class="label">GitLab</span>
+                    </a>
+                    <a class="dl" href="downloads/GitLab.zip" download title="Download GitLab folder (ZIP)"
+                        aria-label="Download GitLab folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="docker docker" style="--glow:#2496ED;--color:#2496ED">
+                    <a class="tile-link" href="icons/Docker/index.html">
+                        <span class="idx">46</span>
+                        <span class="lamp" style="--glow:#2496ED;--color:#2496ED"><i class="fab fa-docker"></i></span>
+                        <span class="label">Docker</span>
+                    </a>
+                    <a class="dl" href="downloads/Docker.zip" download title="Download Docker folder (ZIP)"
+                        aria-label="Download Docker folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="npm npm" style="--glow:#CB3837;--color:#CB3837">
+                    <a class="tile-link" href="icons/NPM/index.html">
+                        <span class="idx">47</span>
+                        <span class="lamp" style="--glow:#CB3837;--color:#CB3837"><i class="fab fa-npm"></i></span>
+                        <span class="label">npm</span>
+                    </a>
+                    <a class="dl" href="downloads/NPM.zip" download title="Download npm folder (ZIP)"
+                        aria-label="Download npm folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="vs code vscode" style="--glow:#007ACC;--color:#1f9cf0">
+                    <a class="tile-link" href="icons/VSCode/index.html">
+                        <span class="idx">48</span>
+                        <span class="lamp" style="--glow:#007ACC;--color:#1f9cf0"><i
+                                class="devicon-vscode-plain"></i></span>
+                        <span class="label">VS Code</span>
+                    </a>
+                    <a class="dl" href="downloads/VSCode.zip" download title="Download VS Code folder (ZIP)"
+                        aria-label="Download VS Code folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="figma figma" style="--glow:#F24E1E;--color:#A259FF">
+                    <a class="tile-link" href="icons/Figma/index.html">
+                        <span class="idx">49</span>
+                        <span class="lamp" style="--glow:#F24E1E;--color:#A259FF"><i class="fab fa-figma"></i></span>
+                        <span class="label">Figma</span>
+                    </a>
+                    <a class="dl" href="downloads/Figma.zip" download title="Download Figma folder (ZIP)"
+                        aria-label="Download Figma folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+                <div class="tile" data-name="android android" style="--glow:#3DDC84;--color:#3DDC84">
+                    <a class="tile-link" href="icons/Android/index.html">
+                        <span class="idx">50</span>
+                        <span class="lamp" style="--glow:#3DDC84;--color:#3DDC84"><i class="fab fa-android"></i></span>
+                        <span class="label">Android</span>
+                    </a>
+                    <a class="dl" href="downloads/Android.zip" download title="Download Android folder (ZIP)"
+                        aria-label="Download Android folder as ZIP"><svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" />
+                        </svg></a>
+                </div>
+            </div>
+        </section>
+        <p class="empty" id="empty" hidden>No icon found.</p>
+    </main>
+    <footer>Click an icon to open its page, or use the corner button on a tile to get its folder as a ZIP.</footer>
+    <script>
+        // ----- DOM references and state -----
+        var searchInput = document.getElementById('search');
+        var tabs = document.querySelectorAll('.tab');
+        var groups = document.querySelectorAll('.group');
+        var activeCat = 'all';
+        /** Show or hide icons by search text and active category. */
+        function applyFilters() {
+            var term = searchInput.value.trim().toLowerCase();
+            var total = 0;
+            groups.forEach(function (group) {
+                var visible = 0;
+                var inCategory = (activeCat === 'all' || activeCat === group.dataset.cat);
+                group.querySelectorAll('.tile').forEach(function (tile) {
+                    var show = inCategory && tile.dataset.name.indexOf(term) > -1;
+                    tile.hidden = !show;
+                    if (show) visible++;
+                });
+                group.hidden = !visible;
+                total += visible;
+            });
+            document.getElementById('empty').hidden = total > 0;
+        }
+        searchInput.addEventListener('input', applyFilters);
+        tabs.forEach(function (tab) {
+            tab.addEventListener('click', function () {
+                tabs.forEach(function (t) { t.classList.remove('active'); });
+                tab.classList.add('active');
+                activeCat = tab.dataset.cat;
+                applyFilters();
+            });
+        });
+        // ----- Hero: light the lamps one after the other -----
+        var lamps = document.querySelectorAll('#lamps .lamp');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            // Static version: keep three lamps lit
+            [0, 2, 5].forEach(function (i) { lamps[i].classList.add('lit'); });
+        } else {
+            var step = 0;
+            setInterval(function () {
+                lamps.forEach(function (l) { l.classList.remove('lit'); });
+                lamps[step % lamps.length].classList.add('lit');
+                lamps[(step + 3) % lamps.length].classList.add('lit');
+                step++;
+            }, 1300);
+        }
+    </script>
+</body>
+
+</html>
